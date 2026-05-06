@@ -1,0 +1,22 @@
+{
+  "name": "antigravity-skills-personal",
+  "version": "1.0.0",
+  "description": "Personal collection of agentic skills.",
+  "scripts": {
+    "validate": "node tools/scripts/run-python.js tools/scripts/validate_skills.py",
+    "validate:strict": "node tools/scripts/run-python.js tools/scripts/validate_skills.py --strict",
+    "validate:references": "node tools/scripts/run-python.js tools/scripts/validate_references.py",
+    "index": "node tools/scripts/run-python.js tools/scripts/generate_index.py",
+    "chain": "npm run validate && npm run index",
+    "build": "npm run chain",
+    "test": "node tools/scripts/tests/run-test-suite.js",
+    "test:local": "node tools/scripts/tests/run-test-suite.js --local",
+    "test:network": "node tools/scripts/tests/run-test-suite.js --network"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.2"
+  },
+  "bin": {
+    "antigravity-awesome-skills": "tools/bin/install.js"
+  }
+}
